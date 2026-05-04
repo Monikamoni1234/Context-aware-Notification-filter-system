@@ -1,0 +1,5 @@
+[
+    {"number": "+919876543210", "spam": true, "type": "Telemarketing"},
+    {"number": "+918123456789", "spam": true, "type": "Loan Scam"},
+    {"number": "+917654321098", "spam": false}
+]

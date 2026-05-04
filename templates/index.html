@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Spam Checker</title>
+    <style>
+        body { font-family: Arial; margin: 50px; background-color: #f2f2f2; }
+        input, button { padding: 10px; font-size: 16px; }
+        button { cursor: pointer; background-color: #4CAF50; color: white; border: none; }
+        #result { margin-top: 20px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h2>Check Spam Number</h2>
+    <form id="spamForm">
+        <input type="text" name="number" placeholder="Enter phone number" required>
+        <button type="submit">Check</button>
+    </form>
+    <div id="result"></div>
+
+    <script>
+        const form = document.getElementById('spamForm');
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(form);
+            const response = await fetch('/check', {
+                method: 'POST',
+                body: formData
+            });
+            const data = await response.json();
+            document.getElementById('result').innerText = 
+                `Status: ${data.status}` + (data.type ? ` | Type: ${data.type}` : '');
+        });
+    </script>
+</body>
+</html>
